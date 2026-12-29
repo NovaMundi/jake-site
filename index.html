@@ -1,145 +1,161 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-element="vuur">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jake de Elementenkoning</title>
+  <meta name="description" content="De wereld van Jake: vuur, water, aarde, wind, draken, dino's en zelfgemaakte games.">
+  <meta name="theme-color" content="#160303">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="photo.jpeg" type="image/jpeg">
+  <script>try { const e = localStorage.getItem('jake-element'); if (['vuur','water','aarde','wind'].includes(e)) document.documentElement.dataset.element = e; } catch {}</script>
 </head>
 <body>
 
-  <header>
-    <div class="emoji-rij" aria-hidden="true">🔥 💧 🌍 🌪️ 🐉 🦖 🔥 💧 🌍 🌪️ 🐉 🦖</div>
-    <h1>Jake de Elementenkoning!</h1>
-    <p class="tagline">Meester van vuur, water, aarde en wind</p>
+  <header class="hero">
+    <div class="wereld" data-wereld="vuur" aria-hidden="true"></div>
+    <div class="wereld" data-wereld="water" aria-hidden="true"></div>
+    <div class="wereld" data-wereld="aarde" aria-hidden="true"></div>
+    <div class="wereld" data-wereld="wind" aria-hidden="true"></div>
+    <div class="deeltjes" id="deeltjes" aria-hidden="true"></div>
+
+    <div class="hero-tekst">
+      <h1><span class="naam">Jake</span> <span class="titel">de Elementenkoning</span></h1>
+      <p class="tagline">Kies je element en verander mijn hele wereld!</p>
+      <div class="kiezer" role="group" aria-label="Kies een element">
+        <button type="button" data-kies="vuur"><img src="beeld/fire.webp" width="160" height="160" alt="">Vuur</button>
+        <button type="button" data-kies="water"><img src="beeld/water.webp" width="160" height="160" alt="">Water</button>
+        <button type="button" data-kies="aarde"><img src="beeld/earth.webp" width="160" height="160" alt="">Aarde</button>
+        <button type="button" data-kies="wind"><img src="beeld/air.webp" width="160" height="160" alt="">Wind</button>
+      </div>
+      <nav class="snel" aria-label="Snel naar">
+        <a href="#games">Games</a><a href="#smeltkroes">Smeltkroes</a><a href="#film">Film</a><a href="#dino">Dino's</a>
+      </nav>
+    </div>
+
+    <button class="draak" id="draak" type="button" aria-label="Aai de draak">
+      <img src="beeld/draak.webp" width="1100" height="926" alt="Een draak met een vleugel van vuur, een vleugel van water, een rug van rots en wind om zijn nek">
+    </button>
+    <p class="brul" id="brul" role="status"></p>
   </header>
 
   <main>
 
-    <!-- FOTO & OVER MIJ -->
-    <section class="kaart profiel-kaart">
-      <img src="photo.jpeg" alt="Jake" class="profielfoto">
-      <div class="over-mij">
-        <h2>Over mij</h2>
-        <p>Hoi! Ik ben Jake de Elementenkoning. Ik ben 6 jaar en ik houd van dino's, vuur, water, aarde en wind. En van draken — want een draak heeft alle elementen tegelijk!</p>
+    <!-- GAMES -->
+    <section class="blok" id="games">
+      <h2>Mijn games</h2>
+      <p class="intro">Zelf bedacht, samen met papa en Owen gemaakt. Welke speel jij?</p>
+      <div class="games">
+        <div class="game game-groot">
+          <img src="beeld/game-elementen.webp" width="1200" height="675" alt="">
+          <div class="game-tekst">
+            <strong>Jakes Elementen-game</strong>
+            <span>Smelt gelijke wezens samen, maak ze steeds sterker en versla de tegenstander!</span>
+            <span class="rij"><a class="knop breed" href="/elementengame/">Spelen</a><a class="knop knop-stil" href="/elementengame-overzicht">Alle wezens</a></span>
+          </div>
+        </div>
+        <a class="game" href="/supervrienden/game/">
+          <img src="beeld/game-supervrienden.webp" width="1000" height="563" alt="" loading="lazy">
+          <span class="game-tekst"><strong>Supervrienden</strong><span>Land op een vreemde planeet, zoek eieren en broed wezens uit.</span><span class="knop">Spelen</span></span>
+        </a>
+        <a class="game" href="/planeten/">
+          <img src="beeld/game-planeet.webp" width="1000" height="563" alt="" loading="lazy">
+          <span class="game-tekst"><strong>Planeetmakers</strong><span>Bouw je eigen planeet met wezens die je zelf tekent.</span><span class="knop">Spelen</span></span>
+        </a>
+        <a class="game" href="/fossil-diggers/">
+          <img src="beeld/game-fossil.webp" width="1200" height="675" alt="" loading="lazy">
+          <span class="game-tekst"><strong>Fossil Diggers</strong><span>Het graafspel van mijn broer Owen. Vind fossielen en bouw een museum.</span><span class="knop">Spelen</span></span>
+        </a>
       </div>
     </section>
 
-    <!-- ONZE FILM -->
-    <section class="kaart film-kaart">
-      <h2>🎬 Onze film: De Niet-Pannenkoek</h2>
-      <p class="film-tekst">Papa wilde de allerhoogste pannenkoekentoren ooit bakken. Toen deed ik er stiekem een geheim ingrediënt in (glitter!) en ging alles heerlijk mis. Kijk zelf maar mee!</p>
-      <video class="film-video" controls playsinline preload="none" poster="film-poster.jpg">
-        <source src="de-niet-pannenkoek.mp4" type="video/mp4">
-        Je browser kan deze video niet afspelen.
-      </video>
-    </section>
-
-    <!-- SUPERVRIENDEN -->
-    <section class="kaart super-kaart">
-      <h2>🪐 Supervrienden en het geheim van de baas</h2>
-      <p class="super-tekst">Het spel dat Owen en ik zelf bedacht hebben. Je landt op een vreemde
-      planeet, zoekt eieren in de jungle, broedt wezens uit en bouwt je eigen dorp. Er is een plek
-      voor mij alleen, een plek voor Owen alleen, en een plek om samen te spelen.</p>
-      <a class="super-knop" href="/supervrienden/game/">▶&nbsp; Start Supervrienden</a>
-    </section>
-
-    <!-- FOSSIL DIGGERS -->
-    <section class="kaart super-kaart">
-      <h2>🦴 Fossil Diggers</h2>
-      <p class="super-tekst">Het graafspel van mijn broer Owen! Hak stenen kapot, vind fossielen en
-      edelstenen, en bouw je eigen museum. Begin op zolder en maak er een wereldberoemd paleis van.</p>
-      <a class="super-knop" href="/fossil-diggers/">⛏️&nbsp; Start Fossil Diggers</a>
-    </section>
-
-    <!-- PLANEETMAKERS -->
-    <section class="kaart planeet-kaart">
-      <h2>🌍 Mijn eigen planeet</h2>
-      <p class="planeet-tekst">Ik maak mijn eigen planeet, met zee, bergen, bossen en wezens die ik zelf
-      teken. Ze leven echt verder, ook als ik er niet ben. Kijk wat ze allemaal ontdekken!</p>
-      <a class="planeet-knop" href="/planeten/">🪐&nbsp; Naar mijn planeet</a>
-    </section>
-
-    <!-- SPEEL DE GAME -->
-    <section class="kaart game-kaart">
-      <h2>🎮 Speel mijn Elementen-game!</h2>
-      <p class="game-tekst">Koop kleine elementjes, smelt gelijke samen tot sterkere wezens en versla de tegenstander. Hoe verder je komt, hoe stoerder en magischer je wezens worden!</p>
-      <a class="game-knop" href="/elementengame/">▶&nbsp; Start de game</a>
-      <a class="game-link" href="/elementengame-overzicht">📖 Bekijk alle wezens</a>
-    </section>
-
-    <!-- DINO VAN DE DAG -->
-    <section class="kaart dino-kaart">
-      <h2>🦖 Dino van de dag</h2>
-
-      <div class="dino-naam-rij">
-        <span class="dino-naam" id="dino-naam">Tyrannosaurus rex</span>
-        <button class="spreek-knop" id="spreek-knop" title="Hoe spreek je dit uit?">🔊</button>
+    <!-- SMELTKROES -->
+    <section class="blok kroes" id="smeltkroes">
+      <h2>De smeltkroes</h2>
+      <p class="intro">Kies twee elementen en kijk wat eruit komt. Twee dezelfde mag ook!</p>
+      <div class="kroes-vak">
+        <div class="kroes-keuze" role="group" aria-label="Kies twee elementen">
+          <button type="button" data-smelt="fire"><img src="beeld/fire.webp" width="160" height="160" alt="">Vuur</button>
+          <button type="button" data-smelt="water"><img src="beeld/water.webp" width="160" height="160" alt="">Water</button>
+          <button type="button" data-smelt="earth"><img src="beeld/earth.webp" width="160" height="160" alt="">Aarde</button>
+          <button type="button" data-smelt="air"><img src="beeld/air.webp" width="160" height="160" alt="">Wind</button>
+        </div>
+        <div class="kroes-uit" id="kroes-uit">
+          <div class="podium"><img id="wezen" class="verborgen" width="320" height="320" alt=""><span id="vraagteken">?</span></div>
+          <p class="recept" id="recept" aria-live="polite">Kies je eerste element</p>
+          <p class="wezen-naam" id="wezen-naam"></p>
+          <div class="sterren" id="sterren" aria-hidden="true"></div>
+          <button class="knop" id="sterker" type="button" disabled>Maak sterker!</button>
+        </div>
       </div>
+      <p class="ontdekt" id="ontdekt"></p>
+    </section>
 
-      <div class="dieet-badge" id="dieet-badge">
-        <span class="dieet-icoon" id="dieet-icoon"></span>
-        <span class="dieet-label" id="dieet-label"></span>
+    <!-- FILM -->
+    <section class="blok film" id="film">
+      <div class="scherm">
+        <video controls playsinline preload="none" poster="film-poster.jpg">
+          <source src="de-niet-pannenkoek.mp4" type="video/mp4">
+          Je browser kan deze video niet afspelen.
+        </video>
+        <button class="start" type="button" aria-label="Speel De Niet-Pannenkoek af"></button>
       </div>
-
-      <div class="dino-afbeelding-wrapper">
-        <img class="dino-afbeelding verborgen" id="dino-afbeelding" alt="">
-        <div class="dino-emoji-fallback" id="dino-emoji">🦖</div>
+      <div>
+        <h2>Mijn film</h2>
+        <h3>De Niet-Pannenkoek</h3>
+        <p>Papa wilde de allerhoogste pannenkoekentoren ooit bakken. Toen deed ik er stiekem een geheim ingrediënt in (glitter!) en ging alles heerlijk mis.</p>
       </div>
+    </section>
 
-      <p class="dino-feit" id="dino-feit">Laden...</p>
-      <button class="nog-een-knop" id="nog-een-knop">Nog een dino! 🎲</button>
+    <!-- DINO -->
+    <section class="blok dino" id="dino">
+      <img class="koningsdino" id="koningsdino" src="beeld/dino.webp" width="720" height="960" alt="Lachende T-rex met een gouden kroon" loading="lazy">
+      <div class="dino-kant">
+        <h2>Dino van de dag</h2>
+        <div class="dino-kaart">
+          <div class="dino-beeld">
+            <img class="dino-afbeelding verborgen" id="dino-afbeelding" alt="">
+            <div class="dino-emoji" id="dino-emoji">🦖</div>
+          </div>
+          <p class="dino-naam" id="dino-naam">Tyrannosaurus rex</p>
+          <p class="dieet" id="dieet-badge"></p>
+          <p class="dino-feit" id="dino-feit" aria-live="polite">Laden...</p>
+        </div>
+        <div class="rij">
+          <button class="knop" id="nog-een-knop" type="button">Nog een dino</button>
+          <button class="knop knop-stil" id="spreek-knop" type="button">Lees voor</button>
+        </div>
+      </div>
     </section>
 
     <!-- ELEMENTEN -->
-    <section class="kaart elementen-kaart">
-      <h2>⚡ De vier elementen</h2>
-      <div class="elementen-grid">
-        <div class="element vuur">
-          <div class="element-emoji">🔥</div>
-          <div class="element-naam">Vuur</div>
-          <div class="element-feit">Bliksem is vijf keer heter dan de oppervlakte van de zon!</div>
-        </div>
-        <div class="element water">
-          <div class="element-emoji">💧</div>
-          <div class="element-naam">Water</div>
-          <div class="element-feit">Water is het enige ding op aarde dat je als vloeistof, ijs én stoom kunt zien.</div>
-        </div>
-        <div class="element aarde">
-          <div class="element-emoji">🌍</div>
-          <div class="element-naam">Aarde</div>
-          <div class="element-feit">De kern van de aarde is zo heet dat alles eromheen smelt — behalve de kern zelf, want die zit zo onder druk dat hij toch vast blijft!</div>
-        </div>
-        <div class="element wind">
-          <div class="element-emoji">🌪️</div>
-          <div class="element-naam">Wind</div>
-          <div class="element-feit">De snelste windstoot ooit gemeten was 408 km/u — sneller dan de snelste trein ter wereld!</div>
-        </div>
+    <section class="blok" id="elementen">
+      <h2>Wist je dit al?</h2>
+      <div class="weetjes">
+        <article class="weetje w-vuur"><img src="beeld/fire.webp" width="160" height="160" alt="" loading="lazy"><h3>Vuur</h3><p>Een bliksemflits is vijf keer heter dan de buitenkant van de zon!</p></article>
+        <article class="weetje w-water"><img src="beeld/water.webp" width="160" height="160" alt="" loading="lazy"><h3>Water</h3><p>Water kan drie dingen zijn: vloeibaar, keihard ijs of stoom.</p></article>
+        <article class="weetje w-aarde"><img src="beeld/earth.webp" width="160" height="160" alt="" loading="lazy"><h3>Aarde</h3><p>Diep in de aarde zit een gloeiend hete bol van ijzer. Hij wordt zo hard samengeperst dat hij niet smelt!</p></article>
+        <article class="weetje w-wind"><img src="beeld/air.webp" width="160" height="160" alt="" loading="lazy"><h3>Wind</h3><p>De hardste windstoot bij een orkaan was 408 km per uur. Dat is sneller dan een Formule 1-auto!</p></article>
       </div>
-      <p class="elementen-tekst">De Elementenkoning heerst over ze allemaal! 👑</p>
     </section>
 
-    <!-- FAVORIETEN -->
-    <section class="kaart">
-      <h2>⭐ Mijn favorieten</h2>
-      <ul class="favorieten-lijst">
-        <li>🦖 Dinosaurussen</li>
-        <li>🐉 Draken</li>
-        <li>🔥 Vuur</li>
-        <li>💧 Water</li>
-        <li>🌍 Aarde</li>
-        <li>🌪️ Wind</li>
-      </ul>
+    <!-- OVER MIJ -->
+    <section class="blok over" id="over">
+      <img class="jake" src="beeld/jake.jpg" width="420" height="420" alt="Jake lacht" loading="lazy">
+      <div>
+        <h2>Dit ben ik</h2>
+        <p>Hoi! Ik ben Jake de Elementenkoning. Ik ben <span id="leeftijd">6</span> jaar en ik houd van dino's, vuur, water, aarde en wind. En van draken, want een draak heeft alle elementen tegelijk!</p>
+        <ul class="chips" aria-label="Mijn favorieten"><li>Draken</li><li>Dinosaurussen</li><li>Vuur</li><li>Water</li><li>Aarde</li><li>Wind</li></ul>
+      </div>
     </section>
 
   </main>
 
-  <footer>
-    <p>Gemaakt door Jake de Elementenkoning en papa &nbsp;•&nbsp; 2026 👑</p>
-  </footer>
+  <footer><p>Gemaakt door Jake de Elementenkoning en papa, 2026</p></footer>
 
   <script type="module" src="main.js"></script>
 </body>
